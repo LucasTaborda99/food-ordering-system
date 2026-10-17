@@ -2,15 +2,28 @@ package com.food.ordering.system.order.service.domain.entity;
 
 import com.food.ordering.system.domain.entity.BaseEntity;
 import com.food.ordering.system.domain.valueobjects.Money;
+import com.food.ordering.system.domain.valueobjects.OrderId;
 import com.food.ordering.system.order.service.domain.valueobject.OrderItemId;
 
 
 public class OrderItem extends BaseEntity<OrderItemId> {
-    private Order orderId;
+    private OrderId orderId;
     private final Product product;
     private final int quantity;
     private final Money price;
     private final Money subtotal;
+
+    void initializeOrderItem(OrderId orderId, OrderItemId orderItemId) {
+        this.orderId = orderId;
+        super.setId(orderItemId);
+    }
+
+
+    public boolean isValidPrice() {
+        return price.isGreaterThanZero() &&
+                price.equals(product.getPrice()) &&
+                price.multiply(quantity).equals(subtotal);
+    }
 
     private OrderItem(Builder builder) {
         subtotal = builder.subtotal;
@@ -21,7 +34,7 @@ public class OrderItem extends BaseEntity<OrderItemId> {
         super.setId(builder.orderItemId);
     }
 
-    public Order getOrderId() {
+    public OrderId getOrderId() {
         return orderId;
     }
 
@@ -46,7 +59,7 @@ public class OrderItem extends BaseEntity<OrderItemId> {
         private Money price;
         private int quantity;
         private Product product;
-        private Order orderId;
+        private OrderId orderId;
         private OrderItemId orderItemId;
 
         private Builder() {
@@ -76,7 +89,7 @@ public class OrderItem extends BaseEntity<OrderItemId> {
             return this;
         }
 
-        public Builder orderId(Order val) {
+        public Builder orderId(OrderId val) {
             orderId = val;
             return this;
         }
