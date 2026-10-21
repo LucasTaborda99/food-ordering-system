@@ -18,7 +18,6 @@ public class OrderItem extends BaseEntity<OrderItemId> {
         super.setId(orderItemId);
     }
 
-
     public boolean isValidPrice() {
         return price.isGreaterThanZero() &&
                 price.equals(product.getPrice()) &&
