@@ -5,7 +5,6 @@ import com.food.ordering.system.domain.valueobjects.Money;
 import com.food.ordering.system.domain.valueobjects.OrderId;
 import com.food.ordering.system.order.service.domain.valueobject.OrderItemId;
 
-
 public class OrderItem extends BaseEntity<OrderItemId> {
     private OrderId orderId;
     private final Product product;
