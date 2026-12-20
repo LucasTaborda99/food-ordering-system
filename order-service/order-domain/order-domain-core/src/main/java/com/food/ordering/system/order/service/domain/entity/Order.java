@@ -1,7 +1,6 @@
 package com.food.ordering.system.order.service.domain.entity;
 
 import com.food.ordering.system.domain.entity.AggregateRoot;
-import com.food.ordering.system.domain.exception.DomainException;
 import com.food.ordering.system.domain.valueobjects.*;
 import com.food.ordering.system.order.service.domain.exception.OrderDomainException;
 import com.food.ordering.system.order.service.domain.valueobject.OrderItemId;
@@ -103,7 +102,7 @@ public class Order extends AggregateRoot<OrderId> {
 
     private void validateItemPrice(OrderItem orderItem) {
         if(!orderItem.isValidPrice()) {
-            throw new DomainException("Order item price: " + orderItem.getPrice().getAmount() +
+            throw new OrderDomainException("Order item price: " + orderItem.getPrice().getAmount() +
                     " is not valid for product: " + orderItem.getProduct().getId().getValue());
         }
     }
